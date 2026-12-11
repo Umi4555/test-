@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<title>Lycée Château Blanc - Portail</title>
+<style>
+    :root {
+      --primary-dark: #1C2331;
+      --secondary-dark: #2C3E50;
+      --dark-background: #121620;
+      --dark-text: #E0E0E0;
+      --accent-primary: #34495e;
+      --accent-secondary: #4a6074;
+      --accent-highlight: #4D6781;
+      --border-color: #3A3A3A;
+      --hover-background: rgba(74,74,74,0.3);
+      --logo-blue: #3aa0a8; /* bleu atténué pour réduire l'intensité */
+      --lycee-yellow: #f3c24b; /* vrai jaune doux pour les contours au survol */
+      --section-cream-start: #fffaf0;
+      --section-cream-end: #fff3e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, #fde6a0 0%, #ffffff 100%);
+      color: var(--primary-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .portal-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .portal-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      border: 2px solid #000000;
+    }
+
+    .portal-header h1 {
+      font-size: 2.5rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+      letter-spacing: -1px;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .portal-header p {
+      color: #000;
+      font-weight: 300;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .portal-card {
+      background: linear-gradient(180deg, var(--section-cream-start) 0%, var(--section-cream-end) 100%);
+      color: #000;
+      border-radius: 15px;
+      padding: 2rem;
+      transition: all 0.35s ease;
+      border: 1px solid rgba(0,0,0,0.06);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+    }
+
+    .portal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(22, 27, 34, 0.03), rgba(22, 27, 34, 0.06));
+      opacity: 0.12;
+      z-index: 1;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--logo-blue);
+      box-shadow:
+        0 8px 18px rgba(0,0,0,0.12),
+        0 20px 42px rgba(58,160,168,0.28),
+        0 36px 72px rgba(58,160,168,0.14);
+      outline: 4px solid rgba(58,160,168,0.14);
+    }
+
+    .card-content {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .card-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.9;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #000;
+    }
+
+    .card-description {
+      color: rgba(0, 0, 0, 0.85);
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .card-button {
+      background: var(--logo-blue);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 25px;
+      text-decoration: none;
+      text-align: center;
+      font-weight: 500;
+      border: 1px solid rgba(0,0,0,0.12);
+      align-self: flex-start;
+      transition: transform 0.25s ease, background 0.25s ease;
+      box-shadow: 0 6px 18px rgba(58,160,168,0.12);
+    }
+
+    .card-button:hover {
+      background: color-mix(in srgb, var(--logo-blue) 75%, black 25%);
+      transform: translateY(-3px);
+      color: #fff;
+    }
+
+    .card-cantine,
+    .card-lycee,
+    .card-quiz,
+    .card-video,
+    .card-coupon,
+    .card-bien-etre,
+    .card-documents,
+    .card-learning,
+    .card-jeux {
+      background: linear-gradient(135deg, var(--section-cream-start) 0%, var(--section-cream-end) 100%);
+      color: var(--primary-dark);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* Chatbot Styles adapted to site colors */
+    .chatbot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 1000;
+    }
+
+    .chatbot-icon {
+      background: linear-gradient(180deg, color-mix(in srgb, var(--logo-blue) 85%, white 15%), var(--logo-blue));
+      color: #fff;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(58,160,168,0.14);
+      transition: all 0.25s ease;
+      border: 2px solid rgba(255,255,255,0.08);
+    }
+
+    .chatbot-icon:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 30px rgba(58,160,168,0.22), 0 0 0 6px rgba(58,160,168,0.08);
+      background: color-mix(in srgb, var(--logo-blue) 85%, var(--lycee-yellow) 15%);
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 100px;
+      right: 20px;
+      width: 380px;
+      max-height: 600px;
+      background: linear-gradient(180deg, var(--section-cream-start), var(--section-cream-end));
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 15px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+      display: none;
+      flex-direction: column;
+      z-index: 1001;
+      overflow: hidden;
+      color: var(--primary-dark);
+    }
+
+    .chatbot-header {
+      background: transparent;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .chatbot-header span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+    }
+
+    .chatbot-header span:last-child {
+      cursor: pointer;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.04);
+    }
+
+    .chatbot-messages {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 16px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--primary-dark);
+      scrollbar-width: thin;
+      scrollbar-color: var(--logo-blue) rgba(0, 0, 0, 0.08);
+    }
+
+    .chatbot-categories {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 15px;
+      max-height: 300px;
+      overflow-y: auto;
+      background: transparent;
+      scrollbar-width: thin;
+      scrollbar-color: var(--logo-blue) rgba(0, 0, 0, 0.08);
+    }
+
+    .category-btn, .question-btn {
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,248,244,0.9));
+      color: var(--primary-dark);
+      padding: 12px;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.22s ease;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-btn:hover, .question-btn:hover {
+      transform: translateX(4px);
+      box-shadow: 0 8px 18px rgba(58,160,168,0.08);
+      border-color: var(--lycee-yellow);
+    }
+
+    .return-btn {
+      background: var(--logo-blue);
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .return-btn:hover {
+      background: color-mix(in srgb, var(--logo-blue) 80%, black 20%);
+      box-shadow: 0 10px 30px rgba(58,160,168,0.16);
+    }
+
+    .bot-message {
+      background: rgba(255,255,255,0.92);
+      color: var(--primary-dark);
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 4px solid var(--logo-blue);
+      margin-bottom: 10px;
+      font-weight: 400;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+    }
+
+    .bot-message.question-highlight {
+      background: linear-gradient(180deg, rgba(250,248,244,0.95), rgba(245,241,236,0.95));
+      color: var(--logo-blue);
+      border-left-color: var(--lycee-yellow);
+      font-weight: 600;
+    }
+
+    .bot-message.answer-display {
+      background: rgba(255,255,255,0.97);
+      color: var(--primary-dark);
+      border-left-color: var(--logo-blue);
+      font-style: italic;
+    }
+
+    /* Logo styling for header */
+    .site-logo {
+      display: block;
+      max-width: 320px;
+      width: 60%;
+      height: auto;
+      margin: 0 auto 0.5rem;
+      object-fit: contain;
+      border: none;
+      border-radius: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    @media (min-width: 900px) {
+      .site-logo {
+        max-width: 420px;
+        width: 45%;
+      }
+    }
+
+    .portal-header p {
+      margin-top: 0.25rem;
+      font-size: 1rem;
+      color: #000;
+    }
+
+    /* Paris clock bottom-left */
+    .paris-clock {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      background: linear-gradient(180deg, var(--logo-blue) 0%, color-mix(in srgb, var(--logo-blue) 85%, black 15%) 100%);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1.15rem; /* increased type size only */
+      line-height: 1; /* keep text compact so box size stays unchanged */
+      box-shadow: 0 8px 20px rgba(34,49,60,0.18);
+      border: 1px solid rgba(255,255,255,0.08);
+      z-index: 1002;
+      backdrop-filter: blur(4px);
+      min-width: 170px;
+      text-align: center;
+      font-family: 'Inter', 'Roboto Mono', monospace;
+      letter-spacing: 0.6px;
+    }
+
+    @media (max-width: 520px) {
+      .paris-clock {
+        left: 12px;
+        bottom: 12px;
+        padding: 8px 10px;
+        font-size: 0.85rem;
+        min-width: 140px;
+      }
+    }
+
+/* ===== Ajouts : coupons-réponse + dépôt ===== */
+:root{--dark:var(--primary-dark);--blue:var(--logo-blue);--blue-d:#2d7d83;--yellow:var(--lycee-yellow);--muted:#5b6472}
+.view{display:none}.view.on{display:block}
+.back-button{position:fixed;top:20px;left:20px;background:var(--logo-blue);color:#fff;padding:.6rem 1.2rem;border-radius:25px;text-decoration:none;font-weight:600;z-index:100;transition:all .3s ease;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid rgba(0,0,0,.1)}
+.back-button:hover{background:#2d7d83;transform:translateX(-5px)}
+.ico{width:1.15em;height:1.15em;flex:none}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--blue);color:#fff;padding:.45rem .95rem;border-radius:25px;font:600 .85rem 'Inter',sans-serif;border:1px solid rgba(0,0,0,.12);cursor:pointer;text-decoration:none;transition:all .2s}
+.btn:hover{background:var(--blue-d);transform:translateY(-2px)}
+.btn.ghost{background:#fff;color:var(--dark)}.btn.ghost:hover{background:#f3f4f6}
+.btn.red{background:#fef2f2;color:#b91c1c;border-color:#fca5a5}
+a:focus-visible,.chip:focus-visible,.btn:focus-visible,.sbox input:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.kpis{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.kpis span{background:#fff;border:1px solid rgba(0,0,0,.15);border-radius:25px;padding:.3rem 1rem;font-size:.9rem}
+.kpis b{color:var(--blue-d);font-size:1.1rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1.8rem}
+.step{background:rgba(255,255,255,.75);border:2px solid #000;border-radius:15px;padding:1rem 1.2rem;display:flex;gap:.9rem;align-items:flex-start;font-size:.95rem}
+.step i{font-style:normal;font-weight:700;background:var(--blue);color:#fff;border-radius:50%;width:2rem;height:2rem;flex:none;display:grid;place-items:center}
+.step.warn{background:#fff6d6}.step.warn i{background:var(--dark)}
+.bar{position:sticky;top:0;z-index:50;display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;background:rgba(253,230,160,.93);backdrop-filter:blur(8px);margin:0 -2rem 1.8rem;padding:.8rem 2rem;border-bottom:1px solid rgba(0,0,0,.1)}
+.sbox{flex:1 1 260px;display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid rgba(0,0,0,.2);border-radius:25px;padding:0 1.1rem;color:var(--muted)}
+.sbox:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px rgba(58,160,168,.15)}
+.sbox input{flex:1;border:0;outline:0;background:none;padding:.75rem 0;font:1rem 'Inter',sans-serif;color:var(--dark);min-width:0}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}
+.chip{padding:.45rem .9rem;border-radius:25px;border:1px solid rgba(0,0,0,.2);background:#fff;font:500 .85rem 'Inter',sans-serif;cursor:pointer;color:var(--dark)}
+.chip[aria-pressed=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sec{margin-bottom:2.5rem}
+.sech{display:flex;align-items:center;gap:.9rem;margin-bottom:1rem;padding-bottom:.7rem;border-bottom:3px solid var(--ac)}
+.sico{font-size:1.7rem;width:3rem;height:3rem;display:grid;place-items:center;background:#fff;border:2px solid #000;border-radius:12px;flex:none}
+.sech h2{font-size:1.4rem;font-weight:700;line-height:1.2}
+.sech small{color:var(--muted)}
+.fil{display:flex;flex-direction:column;cursor:default;padding:1.4rem;border-left:6px solid var(--ac)}
+.fil>*{position:relative;z-index:2}
+.fil h3{display:flex;gap:.7rem;align-items:flex-start;font-size:1rem;font-weight:600;line-height:1.4;margin-bottom:1rem}
+.tag{background:var(--dark);color:#fff;font-weight:700;font-size:.82rem;padding:.25rem .65rem;border-radius:8px;white-space:nowrap}
+.lvs{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto}
+.lv{flex:1 1 130px;display:flex;gap:.6rem;align-items:center;padding:.7rem .9rem;border-radius:12px;background:#fff;border:1px solid var(--blue);text-decoration:none;color:var(--dark);font-weight:600;line-height:1.25;transition:all .2s}
+.lv small{display:block;font-weight:400;font-size:.76rem;color:var(--muted)}
+.lv .ico{color:var(--blue-d);width:1.5em;height:1.5em}
+a.lv:hover{background:var(--blue);color:#fff;transform:translateY(-3px);box-shadow:0 10px 20px rgba(58,160,168,.25)}
+a.lv:hover small,a.lv:hover .ico{color:#fff}
+.lv.no{opacity:.6;border:1px dashed rgba(0,0,0,.3);background:rgba(255,255,255,.5)}.lv.no .ico{color:var(--muted)}
+.empty{text-align:center;padding:2.5rem 1rem;color:var(--muted)}
+.help{background:rgba(255,255,255,.75);border:2px solid #000;border-radius:15px;padding:1rem 1.4rem;text-align:center;margin-bottom:5rem}
+.help a{color:var(--blue-d);font-weight:700}
+.dash{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.tile{background:#fff;border:2px solid #000;border-radius:15px;padding:1rem 1.2rem;display:flex;flex-direction:column}
+.tile b{font-size:2rem;line-height:1.1}.tile span{color:var(--muted);font-size:.9rem}
+.tile.ok b{color:#15803d}.tile.lyc b{color:#0369a1}.tile.no b{color:#b91c1c}
+.prog{grid-column:1/-1;background:rgba(255,255,255,.75);border:2px solid #000;border-radius:15px;padding:.8rem 1.2rem}
+.prog div{display:flex;justify-content:space-between;margin-bottom:.4rem;font-weight:500}
+.prog em{display:block;height:10px;border-radius:10px;background:#e5e7eb;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .4s}
+.drow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;padding:.6rem .8rem;border-radius:12px;background:#fff;border:1px solid rgba(0,0,0,.1);margin-bottom:.5rem;transition:all .2s}
+.drow.over{border-color:var(--blue);background:#f0fafb}
+.drow .dn{flex:1 1 130px;font-weight:600}
+.st{font-size:.78rem;font-weight:600;padding:.2rem .65rem;border-radius:20px;white-space:nowrap}
+.st.ok{background:#dcfce7;color:#15803d}.st.lyc{background:#e0f2fe;color:#0369a1}.st.no{background:#fef2f2;color:#b91c1c}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--dark);color:#fff;padding:.8rem 1.4rem;border-radius:25px;font-weight:600;transition:all .3s;z-index:3000;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}.toast.err{background:#b91c1c}
+@media(max-width:600px){.bar{margin:0 -1rem 1rem;padding:.7rem 1rem}.portal-container{padding:1rem}.sech h2{font-size:1.15rem}.tile b{font-size:1.5rem}.tile{padding:.7rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="view on portal-container" id="v-accueil">
+    <header class="portal-header">
+		<img src="Lycee-Professionnel-Chateau-Blanc-45120-chalette-sur-loing.png" alt="Lycée Château Blanc - logo" class="site-logo">
+      <p>Votre portail numérique</p>
+    </header>
+
+    <div class="portal-grid">
+      <div class="portal-card card-lycee" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🏫</div>
+          <h2 class="card-title">Site du Lycée</h2>
+          <p class="card-description">Actualités et informations officielles</p>
+          <a href="https://umi4555.github.io/site/"class="card-button">Visiter le site</a>
+        </div>
+      </div>
+
+      <div class="portal-card card-cantine" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🍽️</div>
+          <h2 class="card-title">Menu de la Cantine</h2>
+          <p class="card-description">Découvrez les menus de la semaine et donnez votre avis</p>
+          <a href="https://umi4555.github.io/menu-cantine/" class="card-button">Accéder aux menus</a>
+        </div>
+      </div>
+
+      <div class="portal-card card-video" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">📹</div>
+          <h2 class="card-title">Vidéo Bac Pro CIEL</h2>
+          <p class="card-description">Découvrez notre formation professionnelle en vidéo</p>
+          <a href="https://umi4555.github.io/video/" class="card-button">Regarder</a>
+        </div>
+      </div>
+
+      <div class="portal-card card-cantine" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🧭</div>
+          <h2 class="card-title">Choisir son orientation</h2>
+          <p class="card-description">Retrouve tous les outils et informations utiles à ta scolarité au même endroit.</p>
+          <a href="https://umi4555.github.io/orientation-/" class="card-button">Ouvrir</a>
+        </div>
+      </div>
+
+
+      <div class="portal-card card-quiz" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🧩</div>
+          <h2 class="card-title">Quizz</h2>
+          <p class="card-description">Testez vos connaissances de manière ludique</p>
+          <a href="https://umi4555.github.io/Quizz/" class="card-button">Commencer</a>
+        </div>
+      </div>
+
+       <div class="portal-card card-coupon" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🎮</div>
+          <h2 class="card-title">Jeux</h2>
+          <p class="card-description">Découvrez nos jeux interactifs</p>
+          <a href="https://umi4555.github.io/Jeux-game-zone/" class="card-button">Jouer</a>
+        </div>
+      </div>
+
+
+
+
+     <div class="portal-card card-jeux" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">📄</div>
+          <h2 class="card-title">Coupon-Réponse</h2>
+          <p class="card-description">Téléchargez les coupons-réponse en PDF pour vos demandes de stage</p>
+          <a href="#coupons" class="card-button">Consulter</a>
+        </div>
+      </div>
+
+	<div class="portal-card card-learning" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">📬</div>
+          <h2 class="card-title">Boîte à Questions Anonyme</h2>
+          <p class="card-description">Pose tes questions ou partage tes inquiétudes en toute confidentialité</p>
+           <a href="https://umi4555.github.io/espace-ecoute-/" class="card-button">Explorer</a>
+        </div>
+      </div>
+
+
+       <div class="portal-card card-bien-etre" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">🧘‍♀️</div>
+          <h2 class="card-title">Espace Bien-être</h2>
+          <p class="card-description">Ressources pour votre santé mentale et physique</p>
+          <a href="bien-etre.html" class="card-button">Découvrir</a>
+        </div>
+      </div>
+
+
+	<div class="portal-card card-learning" onclick="location.href=this.querySelector('a').href">
+        <div class="card-content">
+          <div class="card-icon">👨‍🎓</div>
+          <h2 class="card-title">La Maison Des Lycéens</h2>
+          <p class="card-description">Retrouvez les actualités de la cafétéria de votre lycée</p>
+           <a href="https://umi4555.github.io/Site-MDL-/" class="card-button">Explorer</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  
+
+  <!-- Chatbot Section -->
+  <div class="chatbot-container">
+    <div class="chatbot-icon" onclick="toggleChatbot()">💬</div>
+    <div class="chatbot-window" id="chatbotWindow">
+      <div class="chatbot-header">
+        <span>Chatbot</span>
+        <span onclick="toggleChatbot()" style="cursor: pointer;">❌</span>
+      </div>
+      <div class="chatbot-messages" id="chatbotMessages"></div>
+      <div class="chatbot-categories" id="chatbotCategories"></div>
+    </div>
+  </div>
+
+  <div id="paris-clock" class="paris-clock" aria-live="polite" title="Heure de Paris"></div>
+  
+<!-- COUPONS-RÉPONSE -->
+<div class="view portal-container" id="v-coupons">
+  <a class="back-button" href="#accueil">← Retour</a>
+  <header class="portal-header">
+    <h1>Coupons-réponse</h1>
+    <p>Retrouve le coupon de ta classe, ouvre le PDF et imprime-le.</p>
+    <div class="kpis" id="kpis"></div>
+  </header>
+  <div class="steps">
+    <div class="step"><i>1</i><div><b>Trouve ta classe</b><br>Cherche ta filière ou descends dans la page.</div></div>
+    <div class="step"><i>2</i><div><b>Ouvre le PDF</b><br>Clique sur ton niveau, puis imprime-le.</div></div>
+    <div class="step"><i>3</i><div><b>Fais-le remplir</b><br>Par l'entreprise qui t'accueille en stage.</div></div>
+    <div class="step warn"><i>!</i><div><b>À remettre avant le départ</b><br>Sans coupon, le stage n'est pas validé.</div></div>
+  </div>
+  <div class="bar">
+    <label class="sbox"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><input id="q" type="search" placeholder="Ta classe : CIEL, TMA, A2SP…" aria-label="Rechercher une classe"></label>
+    <div class="chips" id="lchips" role="group" aria-label="Filtrer par niveau"></div>
+  </div>
+  <div id="fams"></div>
+  <aside class="help">Un coupon est introuvable ou erroné ? Contacte le secrétariat du lycée : <a href="tel:+33236849810">02 36 84 98 10</a></aside>
+</div>
+
+<!-- DÉPÔT -->
+<div class="view portal-container" id="v-depot">
+  <a class="back-button" href="#coupons">← Coupons</a>
+  <header class="portal-header"><h1>Espace de dépôt</h1><p>Dépose le PDF de chaque classe : il remplace celui du lycée sur la page coupons.</p></header>
+  <div class="dash" id="dash"></div>
+  <div class="bar">
+    <label class="sbox"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg><input id="dq" type="search" placeholder="Rechercher une classe…" aria-label="Rechercher une classe"></label>
+    <div class="chips" id="dchips" role="group" aria-label="Filtrer par état"></div>
+  </div>
+  <div id="dlist"></div>
+  <div id="dold"></div>
+</div>
+<div class="toast" id="msg" role="status"></div>
+
+<script>
+const CFG={URL:"https://faiwilledpxxgyrqymjp.supabase.co",KEY:"sb_publishable_htlGsmx_XxOsVY48RH0SUg_A0NWexUF",BUCKET:"Coupon"};
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Coupons (même structure que lycee-chateaublanc.net/coupons-reponses) ---------- */
+const W='https://lycee-chateaublanc.net/wp-content/uploads/2026/07/';
+const P='Première',T='Terminale';
+const SEC=[
+['Bois et Métiers d\'art (famille AMA)','Bois',[
+ ['AMA','Famille de métiers de l\'Agencement, de la Menuiserie et de l\'Ameublement',[['Seconde','2AMA1']]],
+ ['TMA','Bac Pro Technicien Menuisier Agenceur',[[P,'1TMA'],[T,'TTMA']]],
+ ['ERA','Bac Pro Étude et Réalisation d\'Agencement',[[P,'1ERA'],[T,'TERA']]],
+ ['EbMA','CAP Ébéniste métier d\'Art',[['1ère année','1EBMA'],['2ème année','TEBMA']]],
+ ['BMA','Brevet des Métiers d\'Art Ébéniste',[[P,'1BMA'],[T,'TBMA']]]]],
+['Bâtiment-Industrie','Industrie',[
+ ['TNE','Famille de métiers des Transitions Numérique et énergétique',[['Seconde TNE 1','2TNE1'],['Seconde TNE 2','2TNE2'],['Seconde TNE 3 et 4','2TNE34'],['Seconde TNE 5 et 6','2TNE56']]],
+ ['CIEL','Bac Pro Cybersécurité, Informatique et réseaux, ELectronique',[[P,'1CIEL'],[T,'TCIEL']]],
+ ['MELEC','Bac Pro Métiers de l\'ELectricité et de ses Environnements Connectés',[[P,'1MELEC'],[T,'TMELEC']]],
+ ['MEE','Bac Pro Maintenance et Efficacité Énergétique',[[P,'1MEE'],[T,'TMEE']]],
+ ['MFER','Bac Pro Métiers du Froid et des Énergies Renouvelables',[[P,'1MFER'],[T,'TMFER']]],
+ ['MIS','CAP Monteur en Installations Sanitaires',[[P,'1MIS'],[T,'TMIS']]],
+ ['REMI','Famille de métiers de la Réalisation d\'Ensembles Mécaniques et Industriels',[['Seconde','']]],
+ ['TRPM','Bac Pro Technicien en Réalisation de Produits Mécaniques',[[P,'1TRPM'],[T,'TTRPM']]]]],
+['Sanitaire et social, Services à la personne','Sanitaire',[
+ ['A2SP','Bac Pro Accompagnement, Soins et Services à la Personne',[['Seconde','2A2SP'],[P,'1A2SP'],[T,'TA2SP']]],
+ ['ESF','BTS Économie Sociale Familiale',[['1ère année','1ESF'],['2ème année','TESF']]],
+ ['2AGA','CAP Agent Accompagnant au Grand Age',[['1ère année','12AGA'],['2ème année','T2AGA']]]]],
+['3ème Prépa Métiers','3ème',[
+ ['3PM','Troisième Prépa Métiers',[['3ème A','3A-2026'],['3ème B','']]]]],
+['Dispositifs spécifiques','Dispositifs',[
+ ['DPR','Dispositifs de Prévention et de Remobilisation',[['Dispositif','']]]]]];
+const slug=n=>n.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,'et').replace(/[()]/g,'').replace(/\s+/g,'-');
+const cid=(sg,nv)=>slug(sg+'_'+nv)+'.pdf';
+const pub=n=>CFG.URL+'/storage/v1/object/public/'+CFG.BUCKET+'/'+encodeURIComponent(n);
+const H={apikey:CFG.KEY,Authorization:'Bearer '+CFG.KEY};
+let have=new Set();
+async function listFiles(){
+  const r=await fetch(CFG.URL+'/storage/v1/object/list/'+CFG.BUCKET,{method:'POST',headers:{...H,'Content-Type':'application/json'},body:JSON.stringify({prefix:'',limit:1000,sortBy:{column:'name',order:'asc'}})});
+  const l=await r.json();return Array.isArray(l)?l:[];
+}
+async function loadCoupons(){try{have=new Set((await listFiles()).map(o=>o.name))}catch(e){have=new Set()}renderCoupons();renderDepot();}
+const svg=p=>`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const I={pdf:svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>'),up:svg('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'),del:svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'),eye:svg('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>')};
+const ICONS=['🪵','⚙️','🩺','🎓','🧭'],ACC=['#d9a441','#3aa0a8','#6c8ebf','#f3a05a','#8a8fa3'];
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+const stat=(sg,l)=>have.has(cid(sg,l[0]))?'ok':l[1]?'lyc':'no';
+function vis(q,t=()=>true){return SEC.map((sc,i)=>({i,t:sc[0],f:sc[2].map(([sg,nom,lv])=>{const hit=!q||(sg+' '+nom).toLowerCase().includes(q);const L=lv.filter(l=>t(sg,l)&&(hit||l[0].toLowerCase().includes(q)));return L.length?[sg,nom,L]:null}).filter(Boolean)})).filter(x=>x.f.length);}
+const secH=x=>`<div class="sech" style="--ac:${ACC[x.i]}"><span class="sico" aria-hidden="true">${ICONS[x.i]}</span><div><h2>${esc(x.t)}</h2><small>${pl(x.f.length,'filière')} · ${pl(x.f.reduce((n,f)=>n+f[2].length,0),'coupon')}</small></div></div>`;
+const chips=(id,list,attr,cur)=>{$(id).innerHTML=list.map(([v,l])=>`<button class="chip" ${attr}="${v}" aria-pressed="${v===cur}">${l}</button>`).join('')};
+let LV='',DS='';
+chips('#lchips',[['','Tous'],['Seconde','Seconde'],['Première','Première'],['Terminale','Terminale'],['1ère année','1ère année'],['2ème année','2ème année'],['3ème','3ème']],'data-lv','');
+chips('#dchips',[['','Tous'],['no','Manquants'],['lyc','PDF du lycée'],['ok','Déposés']],'data-st','');
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-lv]'),b=e.target.closest('[data-st]');
+  if(a){LV=a.dataset.lv;chips('#lchips',[['','Tous'],['Seconde','Seconde'],['Première','Première'],['Terminale','Terminale'],['1ère année','1ère année'],['2ème année','2ème année'],['3ème','3ème']],'data-lv',LV);renderCoupons();}
+  if(b){DS=b.dataset.st;chips('#dchips',[['','Tous'],['no','Manquants'],['lyc','PDF du lycée'],['ok','Déposés']],'data-st',DS);renderDepot();}
+});
+function renderCoupons(){
+  const q=$('#q').value.trim().toLowerCase(),V=vis(q,(sg,l)=>!LV||l[0].startsWith(LV));
+  const all=SEC.flatMap(x=>x[2].flatMap(f=>f[2].map(l=>[f[0],l])));
+  $('#kpis').innerHTML=`<span><b>${SEC.reduce((n,x)=>n+x[2].length,0)}</b> filières</span><span><b>${all.length}</b> niveaux</span><span><b>${all.filter(([sg,l])=>stat(sg,l)!=='no').length}</b> coupons disponibles</span>`;
+  $('#fams').innerHTML=V.map(x=>`<section class="sec">${secH(x)}<div class="portal-grid">${x.f.map(([sg,nom,L])=>`<article class="portal-card fil" style="--ac:${ACC[x.i]}"><h3><span class="tag">${esc(sg)}</span><span>${esc(nom)}</span></h3><div class="lvs">${L.map(l=>{
+    const n=cid(sg,l[0]),url=have.has(n)?pub(n):(l[1]?W+l[1]+'.pdf':'');
+    return url?`<a class="lv" href="${url}" target="_blank" rel="noopener">${I.pdf}<span>${esc(l[0])}<small>Ouvrir le PDF</small></span></a>`:`<span class="lv no">${I.pdf}<span>${esc(l[0])}<small>Bientôt disponible</small></span></span>`}).join('')}</div></article>`).join('')}</div></section>`).join('')||'<div class="empty">Aucune classe ne correspond. Essaie un sigle (CIEL, TMA…) ou change de niveau.</div>';
+}
+$('#q').oninput=renderCoupons;
+
+/* ---------- Dépôt ---------- */
+function say(t,err){const m=$('#msg');m.textContent=t;m.className='toast on'+(err?' err':'');clearTimeout(say.t);say.t=setTimeout(()=>m.className='toast',4500);}
+function renderDepot(){
+  const all=SEC.flatMap(x=>x[2].flatMap(f=>f[2].map(l=>stat(f[0],l))));
+  const c=k=>all.filter(v=>v===k).length,pct=Math.round(100*(all.length-c('no'))/all.length);
+  $('#dash').innerHTML=`<div class="tile ok"><b>${c('ok')}</b><span>Déposés</span></div><div class="tile lyc"><b>${c('lyc')}</b><span>PDF du lycée</span></div><div class="tile no"><b>${c('no')}</b><span>Manquants</span></div><div class="prog"><div><span>Coupons disponibles sur le site</span><b>${pct} %</b></div><em><i style="width:${pct}%"></i></em></div>`;
+  const q=($('#dq').value||'').trim().toLowerCase(),V=vis(q,(sg,l)=>!DS||stat(sg,l)===DS);
+  $('#dlist').innerHTML=V.map(x=>`<section class="sec">${secH(x)}<div class="portal-grid">${x.f.map(([sg,nom,L])=>`<article class="portal-card fil" style="--ac:${ACC[x.i]}"><h3><span class="tag">${esc(sg)}</span><span>${esc(nom)}</span></h3><div>${L.map(l=>{
+    const n=cid(sg,l[0]),st=stat(sg,l),k=esc(sg+'|'+l[0]);
+    return`<div class="drow" data-key="${k}"><span class="dn">${esc(l[0])}</span><span class="st ${st}">${st==='ok'?'✓ Déposé':st==='lyc'?'PDF du lycée':'Manquant'}</span>${st!=='no'?`<a class="btn ghost" target="_blank" rel="noopener" href="${st==='ok'?pub(n):W+l[1]+'.pdf'}">${I.eye}Voir</a>`:''}<label class="btn">${I.up}${st==='no'?'Déposer':'Remplacer'}<input type="file" accept="application/pdf" hidden data-key="${k}"></label>${st==='ok'?`<button class="btn red" data-del="${esc(n)}" aria-label="Supprimer">${I.del}</button>`:''}</div>`}).join('')}</div></article>`).join('')}</div></section>`).join('')||'<div class="empty">Aucune classe ne correspond.</div>';
+  const known=new Set(SEC.flatMap(x=>x[2].flatMap(f=>f[2].map(l=>cid(f[0],l[0])))));
+  const old=[...have].filter(n=>!known.has(n));
+  $('#dold').innerHTML=old.length?`<section class="sec"><div class="sech" style="--ac:#8a8fa3"><span class="sico">🗂️</span><div><h2>Anciens fichiers</h2><small>Déposés avec l'ancien système</small></div></div>${old.map(n=>`<div class="drow"><span class="dn">${esc(n)}</span><a class="btn ghost" target="_blank" rel="noopener" href="${pub(n)}">${I.eye}Voir</a><button class="btn red" data-del="${esc(n)}" aria-label="Supprimer">${I.del}</button></div>`).join('')}</section>`:'';
+}
+$('#dq').oninput=renderDepot;
+async function upload(key,file){
+  const [sg,nv]=key.split('|');
+  if(!file)return;
+  if(file.type!=='application/pdf')return say('Le fichier doit être un PDF.',1);
+  say('Envoi de '+sg+' – '+nv+'…');
+  try{const r=await fetch(CFG.URL+'/storage/v1/object/'+CFG.BUCKET+'/'+encodeURIComponent(cid(sg,nv)),{method:'POST',headers:{...H,'x-upsert':'true','Content-Type':'application/pdf'},body:file});
+    if(!r.ok)throw new Error(await r.text());await loadCoupons();say('✓ '+sg+' – '+nv+' est en ligne.');}
+  catch(e){say('Échec de l\'envoi : '+e.message,1);}
+}
+document.addEventListener('change',e=>{const i=e.target.closest('input[data-key]');if(i&&i.files[0]){upload(i.dataset.key,i.files[0]);i.value='';}});
+document.addEventListener('dragover',e=>{const r=e.target.closest('.drow[data-key]');if(r){e.preventDefault();r.classList.add('over');}});
+document.addEventListener('dragleave',e=>{const r=e.target.closest('.drow');if(r)r.classList.remove('over');});
+document.addEventListener('drop',e=>{const r=e.target.closest('.drow[data-key]');if(r){e.preventDefault();r.classList.remove('over');upload(r.dataset.key,e.dataTransfer.files[0]);}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Supprimer ce fichier déposé ?'))return;
+  await fetch(CFG.URL+'/storage/v1/object/'+CFG.BUCKET+'/'+encodeURIComponent(b.dataset.del),{method:'DELETE',headers:H});await loadCoupons();say('Fichier supprimé.');});
+
+/* ---------- Navigation (#accueil, #coupons, #depot) ---------- */
+const VIEWS=['accueil','coupons','depot'];
+function route(){
+  let h=location.hash.slice(1);if(!VIEWS.includes(h))h='accueil';
+  VIEWS.forEach(v=>$('#v-'+v).classList.toggle('on',v===h));
+  document.title=({accueil:'Portail',coupons:'Coupons-réponse',depot:'Dépôt des coupons'})[h]+' - Lycée Château Blanc';
+  if(h==='depot')loadCoupons();
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();loadCoupons();
+
+</script>
+<script>
+/* main.js - moved from index.html inline script for modularity */
+
+const chatbotQuestions = [
+  { category: 'Informations Générales', questions: [
+    'Qu\'est-ce que le Bac Pro CIEL ?',
+    'Quelles sont les matières étudiées ?',
+    'Quels métiers après le Bac Pro CIEL ?'
+  ]},
+  { category: 'Études et Perspectives', questions: [
+    'Peut-on poursuivre des études ?',
+    'Y a-t-il des stages en entreprise ?',
+    'Quel profil pour réussir ?'
+  ]},
+  { category: 'Vie Professionnelle', questions: [
+    'Comment bien réussir en Bac Pro ?',
+    'Quels débouchés après un Bac Pro ?',
+    'Pourquoi la cybersécurité est importante ?'
+  ]}
+];
+
+const chatbotResponses = {
+  'Qu\'est-ce que le Bac Pro CIEL ?': 'Le Bac Pro CIEL (Cybersécurité, Informatique et Réseaux, Électronique) est une formation qui prépare aux métiers de l\'informatique, des réseaux et de la cybersécurité.',
+  'Quelles sont les matières étudiées ?': 'En plus des matières générales, les matières professionnelles incluent la programmation, les réseaux, la cybersécurité, l\'électronique et la maintenance informatique.',
+  'Quels métiers après le Bac Pro CIEL ?': 'Technicien informatique, administrateur réseau, technicien en cybersécurité, installateur de systèmes électroniques, etc.',
+  'Peut-on poursuivre des études ?': 'Oui ! Il est possible de faire un BTS, un DUT, ou même une école d\'ingénieur après une prépa adaptée.',
+  'Y a-t-il des stages en entreprise ?': 'Oui, plusieurs périodes de stages sont prévues pour acquérir de l\'expérience professionnelle.',
+  'Quel profil pour réussir ?': 'Il faut être curieux, logique, aimer les nouvelles technologies et savoir résoudre des problèmes.',
+  'Comment bien réussir en Bac Pro ?': 'Être organisé, bien suivre les cours, faire des recherches personnelles et pratiquer sur des projets concrets.',
+  'Quels débouchés après un Bac Pro ?': 'Soit entrer directement sur le marché du travail, soit poursuivre ses études pour se spécialiser.',
+  'Pourquoi la cybersécurité est importante ?': 'Car les menaces informatiques sont de plus en plus nombreuses et les entreprises recherchent des experts en sécurité.'
+};
+
+/* Tombstone notes: the following functions were removed from index.html and reimplemented here:
+   // removed function toggleChatbot() {}
+   // removed function displayCategories() {}
+   // removed function displayQuestions() {}
+   // removed function showAnswer() {}
+   // removed function openDocsityModal() {}
+   // removed function closeDocsityModal() {}
+*/
+
+function toggleChatbot() {
+  const chatbotWindow = document.getElementById('chatbotWindow');
+  const isOpen = chatbotWindow.style.display === 'flex';
+  
+  chatbotWindow.style.display = isOpen ? 'none' : 'flex';
+  document.body.classList.toggle('chatbot-open', !isOpen);
+  
+  if (!isOpen) {
+    displayCategories();
+  }
+}
+
+function displayCategories() {
+  const chatbotCategories = document.getElementById('chatbotCategories');
+  const chatbotMessages = document.getElementById('chatbotMessages');
+  
+  if (!chatbotCategories || !chatbotMessages) return;
+  chatbotCategories.innerHTML = '';
+  chatbotMessages.innerHTML = `
+    <div class="bot-message">
+      Bonjour ! Je suis votre assistant. Choisissez une catégorie de questions.
+    </div>
+  `;
+
+  chatbotQuestions.forEach(category => {
+    const categoryDiv = document.createElement('div');
+    categoryDiv.className = 'category-btn';
+    categoryDiv.textContent = category.category;
+    categoryDiv.onclick = () => {
+      document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+      categoryDiv.classList.add('active');
+      displayQuestions(category);
+    };
+    chatbotCategories.appendChild(categoryDiv);
+  });
+}
+
+function displayQuestions(category) {
+  const chatbotCategories = document.getElementById('chatbotCategories');
+  const chatbotMessages = document.getElementById('chatbotMessages');
+  if (!chatbotCategories || !chatbotMessages) return;
+  
+  chatbotCategories.innerHTML = '';
+  chatbotMessages.innerHTML += `
+    <div class="bot-message question-highlight">
+      Catégorie : ${category.category}. Choisissez une question.
+    </div>
+  `;
+
+  category.questions.forEach(question => {
+    const questionDiv = document.createElement('div');
+    questionDiv.className = 'question-btn';
+    questionDiv.textContent = question;
+    questionDiv.onclick = () => {
+      document.querySelectorAll('.question-btn').forEach(btn => btn.classList.remove('active'));
+      questionDiv.classList.add('active');
+      showAnswer(question);
+    };
+    chatbotCategories.appendChild(questionDiv);
+  });
+
+  const returnDiv = document.createElement('div');
+  returnDiv.className = 'return-btn';
+  returnDiv.textContent = 'Retour aux catégories';
+  returnDiv.onclick = displayCategories;
+  chatbotCategories.appendChild(returnDiv);
+}
+
+function showAnswer(question) {
+  const chatbotMessages = document.getElementById('chatbotMessages');
+  const chatbotCategories = document.getElementById('chatbotCategories');
+  if (!chatbotMessages || !chatbotCategories) return;
+  
+  const messageContainer = document.createElement('div');
+  messageContainer.innerHTML = `
+    <div class="bot-message question-highlight">
+      Question : ${question}
+    </div>
+    <div class="bot-message answer-display">
+      Réponse : ${chatbotResponses[question]}
+    </div>
+  `;
+  
+  chatbotMessages.appendChild(messageContainer);
+  
+  chatbotCategories.innerHTML = `
+    <button onclick="displayCategories()" class="return-btn">Retour aux catégories</button>
+  `;
+  
+  chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+}
+
+function openDocsityModal() {
+  const el = document.getElementById('docsity-modal');
+  if (el) el.style.display = 'flex';
+}
+
+function closeDocsityModal() {
+  const el = document.getElementById('docsity-modal');
+  if (el) el.style.display = 'none';
+}
+
+/* Attach simple global helpers so existing inline handlers (onclick attributes) keep working */
+window.toggleChatbot = toggleChatbot;
+window.displayCategories = displayCategories;
+window.displayQuestions = displayQuestions;
+window.showAnswer = showAnswer;
+window.openDocsityModal = openDocsityModal;
+window.closeDocsityModal = closeDocsityModal;
+
+/* Paris clock: displays current time in Europe/Paris and updates every second (date removed) */
+function startParisClock() {
+  const el = document.getElementById('paris-clock');
+  if (!el) return;
+
+  const timeFormatter = new Intl.DateTimeFormat('fr-FR', {
+    timeZone: 'Europe/Paris',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  function update() {
+    const now = new Date();
+    el.textContent = timeFormatter.format(now);
+  }
+
+  update();
+  setInterval(update, 1000);
+}
+
+/* Start clock automatically when main.js loads */
+startParisClock();
+
+</script>
+</body>
+</html>
